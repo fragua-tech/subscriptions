@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Subs",
+    "slug": "subs-tracker",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "subs",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "app.subs.tracker"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    }
+  }
+}
