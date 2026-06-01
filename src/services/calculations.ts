@@ -94,3 +94,16 @@ export function upcomingRenewals(subs: Subscription[], windowDays = 60, from: Da
     .filter((r) => !isAfter(r.date, limit))
     .sort((a, b) => a.date.getTime() - b.date.getTime());
 }
+
+/** Próximo cobro del set activo, sin límite de ventana (null si no hay activas). */
+export function nextCharge(subs: Subscription[], from: Date = new Date()): UpcomingRenewal | null {
+  const charges = subs
+    .filter((s) => s.active)
+    .map<UpcomingRenewal>((s) => ({
+      sub: s,
+      date: nextRenewalDate(s, from),
+      daysLeft: daysUntilRenewal(s, from),
+    }))
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+  return charges[0] ?? null;
+}

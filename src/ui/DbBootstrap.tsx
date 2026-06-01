@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Text } from 'react-native-paper';
 import { initDb } from '@/db/client';
 import { useSubscriptionsStore } from '@/stores/subscriptionsStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { rescheduleAll } from '@/services/notifications';
+import { AppLoader } from './AppLoader';
 
 export function DbBootstrap({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -42,11 +43,7 @@ export function DbBootstrap({ children }: { children: React.ReactNode }) {
     );
   }
   if (!ready) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" />
-      </View>
-    );
+    return <AppLoader />;
   }
   return <>{children}</>;
 }

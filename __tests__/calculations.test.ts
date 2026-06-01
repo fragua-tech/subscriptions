@@ -7,6 +7,7 @@ import {
   spendForMonth,
   totalMonthlyEquivalent,
   upcomingRenewals,
+  nextCharge,
 } from '../src/services/calculations';
 import type { Subscription } from '../src/domain/types';
 
@@ -110,5 +111,26 @@ describe('upcomingRenewals', () => {
     ];
     const list = upcomingRenewals(subs, 30, new Date('2026-05-24'));
     expect(list.map((r) => r.sub.id)).toEqual(['2', '1']);
+  });
+});
+
+describe('nextCharge', () => {
+  it('devuelve el cobro más próximo aunque caiga fuera de la ventana de 60 días', () => {
+    const s = sub({ id: 'q', price: 25, startDate: '2026-05-24', billingCycle: 'quarterly' });
+    const from = new Date('2026-05-31');
+    expect(upcomingRenewals([s], 60, from)).toHaveLength(0); // renueva en agosto, fuera de ventana
+    const next = nextCharge([s], from);
+    expect(next).not.toBeNull();
+    expect(day(next!.date)).toBe('2026-08-24');
+  });
+  it('ignora inactivas y devuelve null si no hay activas', () => {
+    expect(nextCharge([sub({ active: false })], new Date('2026-05-31'))).toBeNull();
+  });
+  it('elige la suscripción que renueva antes', () => {
+    const subs = [
+      sub({ id: 'late', startDate: '2026-12-01' }),
+      sub({ id: 'soon', startDate: '2026-06-02' }),
+    ];
+    expect(nextCharge(subs, new Date('2026-05-31'))!.sub.id).toBe('soon');
   });
 });

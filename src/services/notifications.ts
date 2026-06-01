@@ -6,7 +6,8 @@ import { fmtMoney } from '@/utils/currency';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
   }),
@@ -41,7 +42,7 @@ export async function rescheduleAll(subs: Subscription[], daysBefore: number): P
         title: `Renueva ${s.name}`,
         body: `${fmtMoney(s.price, s.currency)} en ${daysBefore} día${daysBefore === 1 ? '' : 's'}`,
       },
-      trigger: { date: fireAt },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireAt },
     });
   }
 }

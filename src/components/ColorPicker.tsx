@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
-import { useTheme } from 'react-native-paper';
-import { PALETTE } from '@/ui/theme';
+import MCI from '@expo/vector-icons/MaterialCommunityIcons';
+import { PALETTE, useAppTheme } from '@/ui/theme';
+import { withAlpha } from '@/ui/tokens';
 
 interface Props {
   value: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 
 export function ColorPicker({ value, onChange }: Props) {
-  const t = useTheme();
+  const t = useAppTheme();
   return (
     <View style={styles.row}>
       {PALETTE.map((c) => {
@@ -19,9 +20,12 @@ export function ColorPicker({ value, onChange }: Props) {
             <View
               style={[
                 styles.dot,
-                { backgroundColor: c, borderColor: selected ? t.colors.onSurface : 'transparent' },
+                { backgroundColor: c },
+                selected && { borderColor: withAlpha(c, 0.35) },
               ]}
-            />
+            >
+              {selected ? <MCI name="check-bold" size={18} color="#FFFFFF" /> : null}
+            </View>
           </Pressable>
         );
       })}
@@ -30,7 +34,7 @@ export function ColorPicker({ value, onChange }: Props) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cell: { padding: 2 },
-  dot: { width: 32, height: 32, borderRadius: 16, borderWidth: 3 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  cell: { padding: 0 },
+  dot: { width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: 'transparent' },
 });
